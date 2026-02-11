@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История: Тайна Византии</title>
+
+    <!-- Подключаем красивые шрифты Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* Базовые сбросы */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1e1e1e 100%);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            line-height: 1.7;
+            color: #e6dacd;  /* цвет старого пергамента */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .scroll-container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(10, 8, 6, 0.7);  /* глубокий тёмный фон как старая бумага */
+            backdrop-filter: blur(3px);
+            border: 1px solid #aa8c5e;
+            border-radius: 8px;
+            padding: 50px 60px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.7), 0 0 0 1px #6a4e2e inset, 0 0 20px rgba(180, 150, 100, 0.2);
+            position: relative;
+        }
+
+        /* Декоративный элемент — как печать или завиток */
+        .scroll-container::before {
+            content: "☦";
+            font-size: 3rem;
+            color: #b89b7b;
+            position: absolute;
+            top: 10px;
+            left: 30px;
+            opacity: 0.15;
+            font-family: 'Cormorant Garamond', serif;
+            transform: rotate(-10deg);
+        }
+
+        .scroll-container::after {
+            content: "⚜️";
+            font-size: 2.8rem;
+            color: #bb9b75;
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            opacity: 0.15;
+            transform: rotate(15deg);
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-align: center;
+            color: #f3e3c9;
+            text-shadow: 3px 3px 0 #2a1e14, 5px 5px 10px black;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #aa8c5e;
+            padding-bottom: 25px;
+            word-break: break-word;
+            text-transform: uppercase;
+        }
+
+        .subhead {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            font-style: italic;
+            text-align: center;
+            color: #d8c0a0;
+            margin-top: -10px;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            word-spacing: 6px;
+            border-top: 1px dashed #a38963;
+            padding-top: 20px;
+        }
+
+        .chapter {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #e6d3b5;
+            margin: 40px 0 15px 0;
+            border-left: 6px solid #b4925a;
+            padding-left: 20px;
+            letter-spacing: 1px;
+        }
+
+        p {
+            font-size: 1.18rem;
+            margin-bottom: 25px;
+            text-align: justify;
+            text-indent: 35px;
+            color: #f0e2d2;
+            font-weight: 350;
+        }
+
+        p:first-of-type {
+            text-indent: 0;
+            font-size: 1.25rem;
+        }
+
+        p:first-of-type::first-letter {
+            font-size: 4rem;
+            float: left;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            line-height: 0.8;
+            margin-right: 12px;
+            color: #dbbd95;
+            text-shadow: 2px 2px 4px #1e130c;
+        }
+
+        .inscription {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            text-align: center;
+            font-size: 1.3rem;
+            background: rgba(20, 15, 10, 0.7);
+            padding: 25px 20px;
+            margin: 40px 0 20px;
+            border-radius: 4px;
+            border: 1px solid #9c855c;
+            color: #ffeaca;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+            letter-spacing: 1.5px;
+        }
+
+        .inscription i {
+            font-size: 1.5rem;
+            color: #ffddaa;
+        }
+
+        .signature {
+            text-align: right;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 500;
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 1px solid #947c5a;
+            color: #dac29c;
+            font-style: italic;
+            letter-spacing: 1.2px;
+        }
+
+        .signature span {
+            font-size: 1.8rem;
+            margin-right: 10px;
+        }
+
+        /* Адаптация под мобильные устройства */
+        @media (max-width: 650px) {
+            .scroll-container {
+                padding: 30px 25px;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .chapter {
+                font-size: 1.6rem;
+            }
+
+            p {
+                font-size: 1rem;
+                text-align: left;
+            }
+        }
+
+        /* Ссылки, если будут */
+        a {
+            color: #ecdbba;
+            text-decoration: none;
+            border-bottom: 1px solid #b39264;
+            transition: 0.25s;
+        }
+
+        a:hover {
+            color: #ffe8c7;
+            border-bottom: 2px solid #e6c28b;
+        }
+
+        .small-note {
+            font-size: 0.95rem;
+            color: #b6a184;
+            margin-top: 35px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-container">
+        <!-- ЗАГОЛОВОК САЙТА — величественный, исторический -->
+        <h1>Константинополь</h1>
+        <div class="subhead">Град, ставший легендой</div>
+
+        <!-- ПЕРВЫЙ РАЗДЕЛ (неформальный заголовок внутри текста) -->
+        <div class="chapter">🌿 Основание</div>
+        <p>
+            В 324 году нашей эры император Константин Великий принял судьбоносное решение — перенести столицу Римской империи на берега Босфора. 
+            На месте древнего греческого города Византий началось грандиозное строительство. Император собственноручно очертил копьём границы будущего города, 
+            и, когда его приближённые удивились размаху, Константин произнёс: «Я пойду до тех пор, пока меня не остановит Тот, кто идёт впереди меня».
+        </p>
+        <p>
+            Уже 11 мая 330 года состоялось торжественное освящение Нового Рима — так официально именовали город. Но уже тогда в народе его называли «Город Константина». 
+            Стены, возведённые при нём, поражали воображение — они протянулись на 16 километров и имели 27 башен. 
+            Константинополь становился не просто столицей, а символом христианской империи, хранителем античного наследия и вратами между Европой и Азией.
+        </p>
+
+        <div class="chapter">🏛️ Золотой век</div>
+        <p>
+            Наивысшего расцвета город достиг при императоре Юстиниане I в VI веке. Именно тогда был возведён Собор Святой Софии — шедевр инженерной мысли, 
+            более тысячи лет остававшийся крупнейшим христианским храмом мира. «Солнце никогда не освещало ничего более величественного», — писали современники.
+        </p>
+        <p>
+            Ипподром вмещал до 100 000 зрителей, акведуки доставляли воду за 120 километров, а библиотеки хранили тысячи античных свистков. 
+            Константинополь был самым богатым и многолюдным городом средневековья — население достигало полумиллиона, 
+            тогда как в Париже и Лондоне едва насчитывалось по 40 тысяч.
+        </p>
+
+        <!-- ИНТЕРЕСНАЯ ВСТАВКА — как древняя надпись, цитата -->
+        <div class="inscription">
+            <i>“Если мир — это единый дом, то Константинополь — его средоточие.”</i><br>
+            — арабский географ Идриси, XII век
+        </div>
+
+        <div class="chapter">⚔️ Падение и вечность</div>
+        <p>
+            29 мая 1453 года город пал под натиском османской армии султана Мехмеда II. Последний император, Константин XI Палеолог, 
+            снял знаки отличия и бросился в гущу битвы, оставшись в вечности как символ мужества. По преданию, мраморный ангел спасёт императора, 
+            спрятав его в пещере под Золотыми воротами — и когда-нибудь Константин вернётся, чтобы освободить город.
+        </p>
+        <p>
+            Но история Константинополя не закончилась. Собор Святой Софии стал мечетью, потом музеем, а ныне вновь мечетью — 
+            но каждый камень здесь дышит двумя эпохами. Византийская мозаика соседствует с исламской каллиграфией, 
+            создавая уникальный сплав культур. Город живёт — теперь он зовётся Стамбулом, но его древнее имя всё ещё звучит в наших сердцах.
+        </p>
+
+        <!-- ЭПИЛОГ — как историческая справка, красивое завершение -->
+        <div class="signature">
+            <span>☩</span> Летопись составлена по трудам Прокопия Кесарийского, Анны Комнины и современных историков
+        </div>
+
+        <div class="small-note">
+            ✦  Забытое величие империи, что подарила миру православие, юриспруденцию и искусство мозаики  ✦
+        </div>
+
+        <!-- небольшой футер прямо внутри — без лишней секции, но со смыслом -->
+        <div style="margin-top: 40px; font-size: 0.9rem; color: #a98e6d; text-align: center; border-top: 1px dashed #7a6242; padding-top: 18px;">
+            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;">Исторические хроники · MMXXV</span><br>
+            Сайт создан как дань уважения Византийской цивилизации
+        </div>
+    </div>
+</body>
+</html>
